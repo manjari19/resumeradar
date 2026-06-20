@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+frontend/build/
+
+# Lambda deployment packages
+*.zip
+
+# Personal files
+assets/manjari-resume.pdf
+
+# Claude Code settings
+.claude/
+
+# OS
+.DS_Store

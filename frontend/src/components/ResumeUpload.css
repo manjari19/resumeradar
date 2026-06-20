@@ -1,0 +1,115 @@
+.upload-zone {
+  border-radius: 8px;
+  border: 1.5px dashed rgba(148, 137, 121, 0.5);
+  transition: all 0.2s ease;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* ── Idle ── */
+.upload-zone--idle {
+  min-height: 140px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1.5rem 1.25rem;
+  background: transparent;
+}
+
+.upload-zone--idle:hover,
+.upload-zone--drag {
+  border-color: rgba(148, 137, 121, 1);
+  background: rgba(148, 137, 121, 0.05);
+}
+
+.upload-icon-lg {
+  width: 32px;
+  height: 32px;
+  color: var(--accent);
+  margin-bottom: 0.25rem;
+  transition: color 0.2s;
+}
+.upload-zone--drag .upload-icon-lg { color: var(--text); }
+
+.upload-main-text {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: 0.01em;
+}
+
+.upload-sub-text {
+  font-size: 0.78rem;
+  color: var(--accent);
+}
+
+.upload-browse {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.upload-error-inline {
+  font-size: 0.75rem;
+  color: #f87171;
+  margin-top: 0.25rem;
+}
+
+/* ── Done ── */
+.upload-zone--done {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1.1rem;
+  border-style: solid;
+  border-color: rgba(74, 222, 128, 0.4);
+  background: rgba(74, 222, 128, 0.04);
+  cursor: default;
+}
+
+.upload-check-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.upload-done-info {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.upload-done-name {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.upload-replace {
+  background: none;
+  border: 1px solid rgba(148, 137, 121, 0.3);
+  color: var(--accent);
+  border-radius: 5px;
+  padding: 0.18rem 0.55rem;
+  font-size: 0.72rem;
+  font-family: inherit;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.15s;
+}
+.upload-replace:hover { background: rgba(148, 137, 121, 0.1); color: var(--text); }
+
+.upload-hidden-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
