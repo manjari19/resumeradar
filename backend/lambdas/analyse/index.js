@@ -61,7 +61,7 @@ exports.handler = async (event) => {
     Your task is to evaluate how well the RESUME matches the JOB DESCRIPTION and return a structured JSON response.
     ### Instructions:
     - Analyze the resume against the job description.
-    - Compute a fit score from 0–100.
+    - Calculate a fit_score using the strict rubric below — do NOT default to a middle value.
     - Identify strengths backed by explicit evidence from the resume.
     - Identify gaps/weaknesses compared to job requirements.
     - Provide actionable resume improvement suggestions.
@@ -72,17 +72,24 @@ exports.handler = async (event) => {
     - Do NOT include markdown, explanations, or extra text.
     ---
 
-    ### Scoring Guidelines:
-    - 90–100: Excellent fit
-    - 75–89: Strong fit
-    - 60–74: Moderate fit
-    - Below 60: Weak fit
+    ### Scoring Rubric (strict — follow exactly):
+    Weight hard/required qualifications (degree level, years of experience, named technologies explicitly required by the job) at 60% of the score.
+    Weight soft/nice-to-have overlap at 40%.
+
+    - 85–100: Candidate meets nearly all hard requirements (years of experience, required degree/year level, required tech stack) AND has directly relevant project or domain experience.
+    - 70–84: Candidate meets most hard requirements but is missing 1-2 significant required skills or has no direct domain experience.
+    - 50–69: Candidate meets baseline eligibility (e.g. year of study, citizenship) but lacks multiple core required skills or relevant domain experience.
+    - 30–49: Candidate is missing a hard requirement (e.g. wrong tech stack entirely, wrong domain) but has transferable general skills.
+    - Below 30: Candidate does not meet basic eligibility requirements.
+
+    Be strict and decisive. Two different job postings should rarely produce the same score unless the candidate's fit is genuinely equivalent. Do not round toward 70–75 by default. If the role requires skills or domain the candidate has zero evidence of (e.g. QA testing vs. a pure software dev resume, or cloud ops vs. no infra experience), the score must reflect that gap honestly, even if it is uncomfortably low.
     ---
 
     ### JSON Schema (must follow exactly):
     {
       "fit_score": number,
-      "match_level": "Excellent" | "Strong" | "Moderate" | "Weak",
+      "match_level": "Excellent" | "Strong" | "Moderate" | "Weak" | "Poor",
+      "scoring_rationale": string,
       "summary": string,
       "strengths": [
         {
@@ -115,6 +122,15 @@ exports.handler = async (event) => {
       }
     }
 
+    ### match_level mapping:
+    - fit_score 85–100 → "Excellent"
+    - fit_score 70–84 → "Strong"
+    - fit_score 50–69 → "Moderate"
+    - fit_score 30–49 → "Weak"
+    - fit_score below 30 → "Poor"
+
+    ### scoring_rationale:
+    1-2 sentences explaining specifically why this score was chosen — which hard requirements were met or missed, and how the 60/40 weighting drove the final number. This is separate from the summary field and must be specific enough to be auditable.
     ---
     ### IMPORTANT:
     - Output must be a single valid JSON object.
